@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Something For You 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:    #FFBDD6;
+      --rose:     #FF8FAB;
+      --lavender: #C9B8FF;
+      --lilac:    #E8DEFF;
+      --mint:     #B5EAD7;
+      --sky:      #C7E9FB;
+      --butter:   #FFF0B5;
+      --cream:    #FFF8F0;
+      --text:     #6B4F72;
+      --soft:     #A88BAB;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #FFE4F0 0%, #F0E6FF 30%, #E6F5FF 60%, #E6FFF5 100%);
+    }
+
+    /* ===== DREAMY BACKGROUND ===== */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.55;
+      animation: drift linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+    .cloud-1 { width:110px; height:38px; top:8%; left:-130px; animation-duration:28s; }
+    .cloud-1::before { width:55px; height:55px; top:-28px; left:18px; }
+    .cloud-1::after  { width:38px; height:38px; top:-18px; left:55px; }
+
+    .cloud-2 { width:80px; height:28px; top:22%; left:-100px; animation-duration:38s; animation-delay:-12s; }
+    .cloud-2::before { width:40px; height:40px; top:-20px; left:12px; }
+    .cloud-2::after  { width:28px; height:28px; top:-12px; left:38px; }
+
+    .cloud-3 { width:140px; height:45px; top:60%; left:-160px; animation-duration:45s; animation-delay:-22s; }
+    .cloud-3::before { width:65px; height:65px; top:-35px; left:22px; }
+    .cloud-3::after  { width:50px; height:50px; top:-22px; left:68px; }
+
+    .cloud-4 { width:90px; height:32px; top:78%; left:-110px; animation-duration:32s; animation-delay:-5s; }
+    .cloud-4::before { width:45px; height:45px; top:-22px; left:14px; }
+    .cloud-4::after  { width:32px; height:32px; top:-14px; left:44px; }
+
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(120vw); } }
+
+    .sparkle {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; transform: scale(0.5); }
+      50%      { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* ===== PAGE SYSTEM ===== */
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+      display: none;
+    }
+    .page.active { display: flex; }
+
+    /* ===== PAGE 1 — PASSWORD ===== */
+    #page1 { gap: 2rem; }
+
+    .bear-wrap {
+      position: relative;
+      animation: floatBear 3.5s ease-in-out infinite;
+    }
+    @keyframes floatBear {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    .bear-wrap.shake {
+      animation: shakeBear 0.5s ease;
+    }
+    @keyframes shakeBear {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-10px) rotate(-5deg); }
+      40%      { transform: translateX(10px) rotate(5deg); }
+      60%      { transform: translateX(-8px) rotate(-3deg); }
+      80%      { transform: translateX(8px) rotate(3deg); }
+    }
+
+    /* ===== SVG BEAR ===== */
+    .bear-svg { width: 220px; height: 240px; filter: drop-shadow(0 12px 28px rgba(180,120,160,0.22)); }
+
+    /* ===== PASSWORD CARD ===== */
+    .pw-card {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(255,190,210,0.5);
+      border-radius: 28px;
+      padding: 2.2rem 2.4rem;
+      width: min(420px, 92vw);
+      box-shadow: 0 8px 40px rgba(200,140,180,0.18);
+      text-align: center;
+    }
+
+    .pw-question {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.4rem;
+      line-height: 1.55;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border: 2px solid var(--blush);
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255,255,255,0.85);
+      outline: none;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pw-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(255,143,171,0.18);
+    }
+    .pw-input::placeholder { color: #D4A5C0; }
+
+    .pw-btn {
+      margin-top: 1.1rem;
+      padding: 0.85rem 2.4rem;
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(200,130,190,0.35);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .pw-btn:hover { transform: scale(1.06); box-shadow: 0 10px 28px rgba(200,130,190,0.45); }
+    .pw-btn:active { transform: scale(0.97); }
+
+    .try-again {
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--rose);
+      min-height: 1.4rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .try-again.show { opacity: 1; }
+
+    /* ===== PAGE 2 — FLIP CARDS ===== */
+    #page2 { padding: 3rem 1.5rem; justify-content: flex-start; }
+
+    .p2-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .p2-header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .p2-header p {
+      font-size: 1.05rem;
+      color: var(--soft);
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.8rem;
+      width: min(960px, 95vw);
+      justify-items: center;
+    }
+
+    /* ===== FLIP CARD ===== */
+    .flip-card {
+      width: 230px;
+      height: 280px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute; inset: 0;
+      border-radius: 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(190,140,200,0.18);
+    }
+
+    .flip-front {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,190,215,0.5);
+    }
+    .flip-front:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(190,140,200,0.28); }
+    .flip-card.flipped .flip-front:hover { transform: none; }
+
+    .flip-back {
+      background: linear-gradient(145deg, #fff0f8, #f4eeff);
+      border: 2px solid rgba(200,180,255,0.45);
+      transform: rotateY(180deg);
+      text-align: center;
+    }
+
+    .card-icon {
+      font-size: 3.2rem;
+      margin-bottom: 0.7rem;
+      animation: iconFloat 2.5s ease-in-out infinite;
+    }
+    @keyframes iconFloat {
+      0%,100% { transform: scale(1) rotate(0deg); }
+      50%      { transform: scale(1.08) rotate(4deg); }
+    }
+
+    .card-front-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--soft);
+      letter-spacing: 0.5px;
+    }
+
+    .card-back-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .card-back-num {
+      position: absolute;
+      top: 14px; right: 18px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--blush);
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 1.4rem;
+      animation: heartFly 1.2s ease-out forwards;
+    }
+    @keyframes heartFly {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-80px) scale(1.6); }
+    }
+
+    /* ===== TRANSITIONS ===== */
+    .page-transition-overlay {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #FFE4F0, #F0E6FF, #E6F5FF);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .page-transition-overlay.show { opacity: 1; pointer-events: all; }
+
+    /* ===== BACK BUTTON ===== */
+    .back-btn {
+      position: fixed;
+      top: 1.2rem; left: 1.2rem;
+      z-index: 100;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--blush);
+      border-radius: 50px;
+      padding: 0.5rem 1.1rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      display: none;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .back-btn:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(200,140,180,0.25); }
+    .back-btn.visible { display: block; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 520px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+      .flip-card { width: 100%; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== DREAMY BACKGROUND ===== -->
+<div class="bg-canvas" id="bgCanvas">
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <div class="cloud cloud-4"></div>
+</div>
+
+<!-- Transition overlay -->
+<div class="page-transition-overlay" id="overlay"></div>
+
+<!-- Back button -->
+<button class="back-btn" id="backBtn" onclick="goBack()">← back</button>
+
+<!-- ===== PAGE 1 — PASSWORD ===== -->
+<div class="page active" id="page1">
+
+  <!-- Sad bear SVG -->
+  <div class="bear-wrap" id="bearWrap">
+    <svg class="bear-svg" viewBox="0 0 220 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <ellipse cx="110" cy="170" rx="58" ry="52" fill="#F5C89A"/>
+      <!-- Tummy (chubby hamster belly) -->
+      <ellipse cx="110" cy="178" rx="34" ry="30" fill="#FDE8C8"/>
+      <!-- Chubby cheek pouches -->
+      <ellipse cx="66" cy="118" rx="22" ry="18" fill="#F5C89A"/>
+      <ellipse cx="154" cy="118" rx="22" ry="18" fill="#F5C89A"/>
+      <!-- Head -->
+      <ellipse cx="110" cy="105" rx="50" ry="46" fill="#F5C89A"/>
+      <!-- Ears (small, round — drooped sadly) -->
+      <ellipse cx="72" cy="65" rx="16" ry="13" fill="#F5C89A" transform="rotate(-20 72 65)"/>
+      <ellipse cx="72" cy="66" rx="9" ry="7" fill="#FADADD" transform="rotate(-20 72 66)"/>
+      <ellipse cx="148" cy="65" rx="16" ry="13" fill="#F5C89A" transform="rotate(20 148 65)"/>
+      <ellipse cx="148" cy="66" rx="9" ry="7" fill="#FADADD" transform="rotate(20 148 66)"/>
+      <!-- Blush -->
+      <ellipse cx="82" cy="118" rx="14" ry="9" fill="#FFB3C6" opacity="0.55"/>
+      <ellipse cx="138" cy="118" rx="14" ry="9" fill="#FFB3C6" opacity="0.55"/>
+      <!-- Eyes — big sad puppy eyes -->
+      <ellipse cx="94" cy="102" rx="11" ry="12" fill="white"/>
+      <ellipse cx="126" cy="102" rx="11" ry="12" fill="white"/>
+      <ellipse cx="95" cy="105" rx="7" ry="8" fill="#3A2A1E"/>
+      <ellipse cx="127" cy="105" rx="7" ry="8" fill="#3A2A1E"/>
+      <circle cx="98" cy="102" r="2.5" fill="white"/>
+      <circle cx="130" cy="102" r="2.5" fill="white"/>
+      <!-- Sad eyebrows -->
+      <path d="M84 89 Q94 83 104 88" stroke="#A07848" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M116 88 Q126 83 136 89" stroke="#A07848" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Tiny nose -->
+      <ellipse cx="110" cy="116" rx="6" ry="4" fill="#D08060"/>
+      <!-- Sad mouth -->
+      <path d="M101 125 Q110 120 119 125" stroke="#C07850" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <!-- Tear -->
+      <ellipse cx="88" cy="116" rx="2.5" ry="4.5" fill="#A8D8F0" opacity="0.8"/>
+      <path d="M87.5 121 Q88 126 89 123" stroke="#A8D8F0" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8"/>
+      <!-- Short arms / paws clasped -->
+      <path d="M63 160 Q46 188 74 200" stroke="#F5C89A" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <path d="M157 160 Q174 188 146 200" stroke="#F5C89A" stroke-width="18" stroke-linecap="round" fill="none"/>
+      <!-- Paws -->
+      <ellipse cx="72" cy="200" rx="15" ry="11" fill="#F5C89A"/>
+      <ellipse cx="64" cy="205" rx="6" ry="4.5" fill="#FDE8C8"/>
+      <ellipse cx="74" cy="209" rx="6" ry="4.5" fill="#FDE8C8"/>
+      <ellipse cx="148" cy="200" rx="15" ry="11" fill="#F5C89A"/>
+      <ellipse cx="146" cy="209" rx="6" ry="4.5" fill="#FDE8C8"/>
+      <ellipse cx="156" cy="205" rx="6" ry="4.5" fill="#FDE8C8"/>
+      <!-- Little legs -->
+      <ellipse cx="84" cy="212" rx="16" ry="12" fill="#F5C89A"/>
+      <ellipse cx="136" cy="212" rx="16" ry="12" fill="#F5C89A"/>
+      <!-- Tiny tail hint -->
+      <ellipse cx="166" cy="175" rx="8" ry="6" fill="#FDE8C8"/>
+    </svg>
+  </div>
+
+  <!-- Password gate -->
+  <div class="pw-card">
+    <p class="pw-question" id="pwQuestion">
+      💭 Answer this to unlock something special…<br/>
+      <em style="color:var(--rose);">Who are you to pupsse?</em>
+    </p>
+    <input
+      class="pw-input"
+      id="pwInput"
+      type="text"
+      placeholder="type your answer here 🥺"
+      autocomplete="off"
+    />
+    <br/>
+    <button class="pw-btn" onclick="checkPassword()">Open 🌸</button>
+    <p class="try-again" id="tryAgain">hint: answer has 6 letters 🥺</p>
+  </div>
+</div>
+
+<!-- ===== PAGE 2 — APOLOGY CARDS ===== -->
+<div class="page" id="page2">
+  <div class="p2-header">
+    <h1>Things I really need you to know 🌸</h1>
+    <p>tap each card to read what's inside ✨</p>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid">
+    <!-- Cards are injected by JS -->
+  </div>
+</div>
+
+<script>
+  // ===========================
+  // CONFIG — edit these!
+  // ===========================
+  const PASSWORD = "Minion"; // change this to the real answer
+
+  const CARDS = [
+    {
+      icon: "💔",
+      frontLabel: "I messed up",
+      backText: "I know I hurt you, and I'm so genuinely sorry. You didn't deserve that."
+    },
+    {
+      icon: "🥲",
+      frontLabel: "I miss you",
+      backText: "Pala natkal ah olungave pesadhadhu nallave illa😣. indha oru vati manichi vuture🥺🫂"
+    },
+    {
+      icon: "🥺",
+      frontLabel: "I was wrong",
+      backText: "Ithana naal illadhadhu ipo yenda mayire nu thituradhu madambakkam variku kekudhu😞. 100% thappu dhan sorrrryyyyyyyy miniiiioooonnnn😞🫂"
+    },
+    {
+      icon: "💝",
+      frontLabel: "You matter so much",
+      backText: "pechula maatu dhan idhelam nu nenaika vachiten na sorrrryyyyyy miniiiioooonnn🥺"
+    },
+    {
+      icon: "✨",
+      frontLabel: "Can we rewind?",
+      backText: "Paithiyakara thanamana kelvi dhan, pannadha matha mudiyadhu, sonnadha thirutha mudiyadhu, ana na sathiayama maruven, oru vati manichurennnn😭😭"
+    },
+    {
+      icon: "🫂",
+      frontLabel: "Please forgive me",
+      backText: "Sorrrryyyyyyy minnnniiiioooonnnn, urr ney irrukadha🥺, idhuku apro mu urr ney dhan irrupa na nanu kenjine irrupen🥺🫂"
+    }
+  ];
+
+  // ===========================
+  // SPARKLES
+  // ===========================
+  const colors = ['#FFB6C1','#DDA0F5','#B5EAD7','#FFE08A','#A8D8F0','#FFCBA4'];
+  const canvas = document.getElementById('bgCanvas');
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.cssText = `
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${1.5 + Math.random()*2.5}s;
+      animation-delay:${Math.random()*3}s;
+      width:${4+Math.random()*6}px;
+      height:${4+Math.random()*6}px;
+    `;
+    canvas.appendChild(s);
+  }
+
+  // ===========================
+  // PASSWORD CHECK
+  // ===========================
+  function checkPassword() {
+    const val = document.getElementById('pwInput').value.trim().toLowerCase();
+    const correct = PASSWORD.toLowerCase();
+    if (val === correct) {
+      spawnHearts(document.getElementById('bearWrap'), 6);
+      navigateTo('page2');
+    } else {
+      const bear = document.getElementById('bearWrap');
+      bear.classList.remove('shake');
+      void bear.offsetWidth;
+      bear.classList.add('shake');
+      const msg = document.getElementById('tryAgain');
+      msg.classList.add('show');
+      setTimeout(() => msg.classList.remove('show'), 2500);
+    }
+  }
+
+  document.getElementById('pwInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPassword();
+  });
+
+  // ===========================
+  // NAVIGATION
+  // ===========================
+  function navigateTo(pageId) {
+    const overlay = document.getElementById('overlay');
+    overlay.classList.add('show');
+    setTimeout(() => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      overlay.classList.remove('show');
+      const backBtn = document.getElementById('backBtn');
+      backBtn.classList.toggle('visible', pageId !== 'page1');
+      if (pageId === 'page2') buildCards();
+    }, 380);
+  }
+
+  function goBack() {
+    navigateTo('page1');
+  }
+
+  // ===========================
+  // BUILD CARDS
+  // ===========================
+  function buildCards() {
+    const grid = document.getElementById('cardsGrid');
+    if (grid.children.length > 0) return; // already built
+    CARDS.forEach((card, i) => {
+      const fc = document.createElement('div');
+      fc.className = 'flip-card';
+      fc.innerHTML = `
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="card-icon">${card.icon}</div>
+            <div class="card-front-label">${card.frontLabel}</div>
+          </div>
+          <div class="flip-back">
+            <span class="card-back-num">${String(i+1).padStart(2,'0')}</span>
+            <p class="card-back-text">${card.backText}</p>
+          </div>
+        </div>`;
+      fc.addEventListener('click', () => {
+        fc.classList.toggle('flipped');
+        if (fc.classList.contains('flipped')) spawnHearts(fc, 3);
+      });
+      grid.appendChild(fc);
+    });
+  }
+
+  // ===========================
+  // FLOATING HEARTS
+  // ===========================
+  function spawnHearts(origin, count) {
+    const rect = origin.getBoundingClientRect();
+    const emojis = ['💖','💕','🌸','✨','💝','🩷'];
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'floating-heart';
+        h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        h.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*80) + 'px';
+        h.style.top  = (rect.top  + rect.height/2 + (Math.random()-0.5)*40) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1300);
+      }, i * 100);
+    }
+  }
+</script>
+</body>
+</html>
